@@ -1,0 +1,40 @@
+services:
+  signal:
+    build:
+      context: ../blazium-signal
+    ports:
+      - "8080:8080"
+    command:
+      - "-addr"
+      - "0.0.0.0:8080"
+      - "-allow-anon=true"
+      - "-auth=off"
+      - "-turn-url=http://turn:3479"
+      - "-turn-host=127.0.0.1:3478"
+    depends_on:
+      - turn
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  turn:
+    build:
+      context: ../blazium-turn
+    ports:
+      - "3478:3478/udp"
+      - "3478:3478/tcp"
+      - "127.0.0.1:3479:3479"
+    command:
+      - "-addr"
+      - "0.0.0.0:3478"
+      - "-control-addr"
+      - "0.0.0.0:3479"
+      - "-auth=open"
+      - "-public-ip=127.0.0.1"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3479/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

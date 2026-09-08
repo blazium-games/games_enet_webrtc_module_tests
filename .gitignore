@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.log
+.vs/
+.idea/
+tmp/
+*.import
+*.uid
