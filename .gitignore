@@ -7,3 +7,5 @@
 tmp/
 *.import
 *.uid
+blazium/
+results/
