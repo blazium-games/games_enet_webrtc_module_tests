@@ -14,11 +14,21 @@ Recorded on 2026-12-19 with the released Blazium 0.9.83 editor for Windows (Godo
 
 > **Known issue:** The module is off by default, so on the released 0.9.83 editor `run_tests.gd` stops at parse time because `SignalClient` is not declared. Build Blazium with `module_games_enet_webrtc_enabled=yes` to run these tests.
 
-Run the same tests yourself from this folder:
+Run the same tests yourself from this folder. The [Blazium CLI](https://blazium.app/download/cli) downloads the exact editor version and gives you its path, so you test on the same build as the recording:
 
 ```bash
-blazium --headless --path . -s run_tests.gd
+blazium-cli install 0.9.83
+"$(blazium-cli editors path 0.9.83)" --headless --path . -s run_tests.gd
 ```
+
+In PowerShell:
+
+```powershell
+blazium-cli install 0.9.83
+& (blazium-cli editors path 0.9.83) --headless --path . -s run_tests.gd
+```
+
+To try another build, install it by version number (`blazium-cli install <version>`) and pass that number to `editors path`. `blazium-cli editors` lists what you have installed.
 
 This repository contains tests and an example project that validate the
 `games_enet_webrtc` module in the [Blazium Engine](https://github.com/blazium-games/blazium).
