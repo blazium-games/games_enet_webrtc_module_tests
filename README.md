@@ -1,5 +1,35 @@
 # Blazium Engine games_enet_webrtc Module Tests
 
+<p align="center"><img src=".github/readme/card.png" width="100%" alt="ENet over WebRTC module tests for Blazium Engine"></p>
+
+**ENet over WebRTC:** Runs a Blazium lobby session that carries ENet traffic over WebRTC data channels, with a signalling client.
+
+Main classes: `WebRTCEnetSession`, `SignalClient`.
+
+## Watch it run
+
+<a href="https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-games-enet-webrtc-walkthrough.mp4"><img src=".github/readme/results.png" width="100%" alt="The ENet over WebRTC tests running on Blazium 0.9.83"></a>
+
+Recorded on 2026-12-19 with the released Blazium 0.9.83 editor for Windows (Godot 4.8 line): **The smoke test reported errors.** [Watch the walkthrough](https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-games-enet-webrtc-walkthrough.mp4) (23 s). It shows the test files, the code of one test and the real run, with nothing typed by hand.
+
+> **Known issue:** The module is off by default, so on the released 0.9.83 editor `run_tests.gd` stops at parse time because `SignalClient` is not declared. Build Blazium with `module_games_enet_webrtc_enabled=yes` to run these tests.
+
+Run the same tests yourself from this folder. The [Blazium CLI](https://blazium.app/download/cli) downloads the exact editor version and gives you its path, so you test on the same build as the recording:
+
+```bash
+blazium-cli install 0.9.83
+"$(blazium-cli editors path 0.9.83)" --headless --path . -s run_tests.gd
+```
+
+In PowerShell:
+
+```powershell
+blazium-cli install 0.9.83
+& (blazium-cli editors path 0.9.83) --headless --path . -s run_tests.gd
+```
+
+To try another build, install it by version number (`blazium-cli install <version>`) and pass that number to `editors path`. `blazium-cli editors` lists what you have installed.
+
 This repository contains tests and an example project that validate the
 `games_enet_webrtc` module in the [Blazium Engine](https://github.com/blazium-games/blazium).
 
